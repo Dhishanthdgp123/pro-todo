@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<body style="font-family:Arial; background:#f5f5f5; text-align:center; padding-top:40px;">
+<h2 style="color:#333;">To-Do App</h2>
+<!-- Input box -->
+<input id="task" placeholder="Enter task"
+       style="padding:10px; width:200px; border:1px solid #888; 
+border-radius:5px;">
+<!-- Add button -->
+<button onclick="addTask()"
+        style="padding:10px 20px; margin-left:5px; 
+background:#4CAF50; color:white; border:none; border-radius:5px;">
+  Add
+</button>
+<!-- Task list -->
+<ul id="list" style="list-style:none; padding:0; margin-top: 20px;">
+</ul>
+<script>
+function addTask() {
+  let text = document.getElementById("task").value;
+  if (text === "") return; // ignore empty input
+  let li = document.createElement("li"); // create new list item
+  li.innerHTML = text;
+  li.style.background = "#fff";
+  li.style.padding = "10px";
+  li.style.margin = "8px auto";
+  li.style.width = "250px";
+  li.style.border = "1px solid #ccc";
+  li.style.borderRadius = "5px";
+  document.getElementById("list").appendChild(li);
+  document.getElementById("task").value = ""; // clear input
+}
+</script>
+</body>
+</html>
